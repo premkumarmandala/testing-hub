@@ -48,6 +48,8 @@
   .btn-ghost { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.25); }
   .btn-ghost:hover { background: rgba(255,255,255,.18); }
   .btn-sm { padding: .55rem 1rem; font-size: .88rem; }
+  .btn-form { background: #673ab7; color: #fff; box-shadow: 0 6px 16px rgba(103,58,183,.3); }
+  .btn-form:hover { background: #5b2fa3; transform: translateY(-1px); }
 
   /* Hero */
   .hero { background: radial-gradient(circle at 80% 0%, rgba(124,58,237,.35), transparent 45%), radial-gradient(circle at 0% 100%, rgba(37,99,235,.35), transparent 45%), var(--navy); color: #cbd5e1; padding: 6rem 0 5rem; }
@@ -87,8 +89,25 @@
   .badge.l2 { background: #fef3c7; color: #92400e; }
   .badge.l3 { background: #ede9fe; color: #5b21b6; }
   .cert ul { list-style: none; margin: 1rem 0 0; font-size: .93rem; }
-  .cert li { padding-left: 1.6rem; position: relative; margin-bottom: .4rem; }
-  .cert li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }
+  .cert li, .checklist li { padding-left: 1.6rem; position: relative; margin-bottom: .4rem; }
+  .cert li::before, .checklist li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }
+
+  /* Life cycle steps */
+  .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center; margin-bottom: 1rem; }
+
+  /* Curriculum list inside each track */
+  .topics { margin-top: 2.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem 2rem; }
+  .topics h3 { font-size: 1.05rem; margin-bottom: 1rem; }
+  .checklist { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: .3rem 2rem; font-size: .95rem; }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+  .faq summary { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--brand); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin-top: .7rem; }
 
   /* News */
   .news-card { display: flex; flex-direction: column; }
@@ -133,16 +152,20 @@
   .menu-toggle .close, .site-header.open .menu-toggle .open-icon { display: none; }
   .site-header.open .menu-toggle .close { display: block; }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1180px) {
     .nav-links { gap: 1.3rem; }
   }
-  @media (max-width: 760px) {
+  /* 7 menu links no longer fit beside the logo below this width */
+  @media (max-width: 1024px) {
     .menu-toggle { display: grid; }
     .nav .btn { display: none; }
     .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(15,23,42,.08); padding: .5rem 1.5rem 1rem; font-size: 1rem; }
     .site-header.open .nav-links { display: flex; }
     .nav-links a { padding: .85rem 0; border-bottom: 1px solid var(--line); }
     .nav-links a:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 760px) {
+    .topics { padding: 1.4rem; }
     .hero { padding: 3.5rem 0 3rem; }
     .hero p { font-size: 1.02rem; }
     .stats { grid-template-columns: repeat(2, 1fr); margin-top: 2.5rem; padding-top: 2rem; }
@@ -175,17 +198,21 @@
       TestingHub
     </a>
     <nav class="nav-links" id="main-nav" aria-label="Main">
+      <a href="#fundamentals">Fundamentals</a>
       <a href="#manual">Manual</a>
       <a href="#automation">Automation</a>
       <a href="#performance">Performance</a>
       <a href="#certification">Certification</a>
       <a href="#news">News</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
       <svg class="open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-    <a class="btn btn-primary btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfrRpVdjGp0oDw8sc3y52xTQkScsoKIPWM_eg_ocggQRUrbYA/viewform" target="_blank" rel="noopener">Enroll Now</a>
+    <a class="btn btn-form btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfrRpVdjGp0oDw8sc3y52xTQkScsoKIPWM_eg_ocggQRUrbYA/viewform" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 12h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/></svg>
+      Google Form</a>
   </div>
 </header>
 
@@ -205,6 +232,44 @@
         <div class="stat"><strong>20+</strong><span>Tools covered</span></div>
         <div class="stat"><strong>Live</strong><span>Project experience</span></div>
         <div class="stat"><strong>1:1</strong><span>Mentor guidance</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="fundamentals">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Fundamentals</span>
+        <h2>Software Testing Life Cycle (STLC)</h2>
+        <p>Every testing effort follows a structured life cycle. Each phase has clear inputs, activities and deliverables, so nothing slips through.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="step-num">1</div><h3>Requirement Analysis</h3><p>Study the requirements to identify what is testable, and clarify gaps with stakeholders early.</p></article>
+        <article class="card"><div class="step-num">2</div><h3>Test Planning</h3><p>Define scope, approach, tools, effort, schedule and the entry and exit criteria.</p></article>
+        <article class="card"><div class="step-num">3</div><h3>Test Case Development</h3><p>Write and review test cases and scripts, and prepare the test data they need.</p></article>
+        <article class="card"><div class="step-num">4</div><h3>Environment Setup</h3><p>Prepare the servers, devices, builds and data required to run the tests.</p></article>
+        <article class="card"><div class="step-num">5</div><h3>Test Execution</h3><p>Run the tests, compare actual with expected results, and log and retest defects.</p></article>
+        <article class="card"><div class="step-num">6</div><h3>Test Closure</h3><p>Check exit criteria, share the test summary report and record lessons learned.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="types">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Fundamentals</span>
+        <h2>Types of Testing</h2>
+        <p>Different kinds of testing answer different questions about quality. A good tester knows which one fits each situation.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>Unit Testing</h3><p>Verifies individual functions or components in isolation. Usually written by developers.</p></article>
+        <article class="card"><h3>Integration Testing</h3><p>Checks that modules and services work together correctly through their interfaces.</p></article>
+        <article class="card"><h3>System Testing</h3><p>Validates the complete, integrated application against its functional and non-functional requirements.</p></article>
+        <article class="card"><h3>Acceptance Testing (UAT)</h3><p>Confirms the software meets business needs before release, often with real end users.</p></article>
+        <article class="card"><h3>Regression Testing</h3><p>Re-runs existing tests to make sure new changes haven't broken features that already worked.</p></article>
+        <article class="card"><h3>Smoke &amp; Sanity Testing</h3><p>Quick checks that a new build is stable enough, and a fix works well enough, for deeper testing.</p></article>
+        <article class="card"><h3>Security Testing</h3><p>Looks for vulnerabilities such as injection, broken authentication and exposed sensitive data.</p></article>
+        <article class="card"><h3>Usability &amp; Compatibility</h3><p>Ensures the app is easy to use and works across browsers, devices, screen sizes and OS versions.</p></article>
       </div>
     </div>
   </section>
@@ -232,6 +297,19 @@
           <h3>Defect Lifecycle</h3>
           <p>Write clear, reproducible bug reports and manage them through triage to closure in Jira.</p>
         </article>
+      </div>
+      <div class="topics">
+        <h3>What you'll learn</h3>
+        <ul class="checklist">
+          <li>SDLC and STLC models: Waterfall, V-Model and Agile</li>
+          <li>Requirement analysis and test scenario design</li>
+          <li>Test plan and test strategy documents</li>
+          <li>Writing test cases and a traceability matrix (RTM)</li>
+          <li>Defect life cycle, severity and priority</li>
+          <li>Testing in Agile and Scrum teams</li>
+          <li>SQL basics for database testing</li>
+          <li>API testing fundamentals with Postman</li>
+        </ul>
       </div>
       <div class="tools"><span class="tools-label">Tools:</span><span class="chip">Jira</span><span class="chip">TestRail</span><span class="chip">Zephyr</span><span class="chip">Postman</span><span class="chip">Chrome DevTools</span></div>
     </div>
@@ -261,6 +339,19 @@
           <p>Run suites automatically in Jenkins and GitHub Actions, with reports and failure alerts.</p>
         </article>
       </div>
+      <div class="topics">
+        <h3>What you'll learn</h3>
+        <ul class="checklist">
+          <li>Programming basics in Java or Python</li>
+          <li>Locator strategies: XPath and CSS selectors</li>
+          <li>Page Object Model and framework design</li>
+          <li>Assertions and reports with TestNG or Pytest</li>
+          <li>BDD with Cucumber and Gherkin</li>
+          <li>Data-driven testing with Excel and JSON</li>
+          <li>Git and version control for test code</li>
+          <li>Parallel and cross-browser runs with Selenium Grid</li>
+        </ul>
+      </div>
       <div class="tools"><span class="tools-label">Tools:</span><span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip">Cypress</span><span class="chip">TestNG</span><span class="chip">Cucumber</span><span class="chip">Jenkins</span></div>
     </div>
   </section>
@@ -288,6 +379,19 @@
           <h3>Metrics &amp; Analysis</h3>
           <p>Interpret throughput, latency percentiles and error rates, then present clear tuning recommendations.</p>
         </article>
+      </div>
+      <div class="topics">
+        <h3>What you'll learn</h3>
+        <ul class="checklist">
+          <li>Performance requirements and SLAs</li>
+          <li>Workload modelling and think time</li>
+          <li>Scripting and correlation in JMeter</li>
+          <li>Parameterisation with CSV test data</li>
+          <li>Load, stress, soak and spike test design</li>
+          <li>Server monitoring: CPU, memory and database</li>
+          <li>Reading response-time percentiles (p90, p95, p99)</li>
+          <li>Bottleneck analysis and reporting</li>
+        </ul>
       </div>
       <div class="tools"><span class="tools-label">Tools:</span><span class="chip">JMeter</span><span class="chip">k6</span><span class="chip">Gatling</span><span class="chip">LoadRunner</span><span class="chip">Grafana</span></div>
     </div>
@@ -334,6 +438,42 @@
     </div>
   </section>
 
+  <section class="block" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Common questions from people starting out in software testing.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What is software testing?</summary>
+          <p>Software testing is the process of evaluating an application to find defects and to check that it meets its requirements. It covers both what the software does (functional testing) and how well it does it, such as speed, security and usability (non-functional testing).</p>
+        </details>
+        <details>
+          <summary>Do I need coding knowledge to start a testing career?</summary>
+          <p>Not for manual testing: analytical thinking and attention to detail matter most. Automation and performance testing do need programming basics, usually in Java, Python or JavaScript, which you can learn step by step.</p>
+        </details>
+        <details>
+          <summary>Should I learn manual or automation testing first?</summary>
+          <p>Start with manual testing. Test design, defect reporting and understanding requirements are the foundation that good automation is built on.</p>
+        </details>
+        <details>
+          <summary>What is the difference between QA and QC?</summary>
+          <p>Quality Assurance (QA) is process-focused and aims to prevent defects, for example through reviews and standards. Quality Control (QC) is product-focused and aims to find defects. Testing is a QC activity.</p>
+        </details>
+        <details>
+          <summary>What is the difference between severity and priority?</summary>
+          <p>Severity describes how much a defect affects the system. Priority describes how urgently it should be fixed. A spelling mistake in the company name on the home page is low severity but high priority.</p>
+        </details>
+        <details>
+          <summary>Which certification should I take first?</summary>
+          <p>The ISTQB Certified Tester Foundation Level (CTFL) is the usual starting point. It is recognised worldwide and is a prerequisite for the ISTQB Advanced level certifications.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <div class="container">
     <div class="cta">
       <div>
@@ -363,10 +503,13 @@
         <li><a href="#certification">Certification</a></li>
       </ul>
     </nav>
-    <nav aria-label="Updates">
-      <h4>Updates</h4>
+    <nav aria-label="Resources">
+      <h4>Resources</h4>
       <ul>
+        <li><a href="#fundamentals">Testing Life Cycle</a></li>
+        <li><a href="#types">Types of Testing</a></li>
         <li><a href="#news">Latest Testing News</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
     <div>
