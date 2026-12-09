@@ -52,7 +52,7 @@
   .hero { background: radial-gradient(circle at 80% 0%, rgba(124,58,237,.35), transparent 45%), radial-gradient(circle at 0% 100%, rgba(37,99,235,.35), transparent 45%), var(--navy); color: #cbd5e1; padding: 6rem 0 5rem; }
   .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin-bottom: .9rem; }
   .hero .eyebrow { color: #93c5fd; background: rgba(147,197,253,.1); border: 1px solid rgba(147,197,253,.25); padding: .35rem .8rem; border-radius: 999px; }
-  .hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 780px; margin-bottom: 1.2rem; }
+  .hero h1 { color: #fff; font-size: clamp(1.9rem, 5vw, 3.6rem); max-width: 780px; margin-bottom: 1.2rem; }
   .hero h1 span { background: linear-gradient(90deg, #60a5fa, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p { font-size: 1.15rem; max-width: 620px; margin-bottom: 2.2rem; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
@@ -67,7 +67,7 @@
   .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: .8rem; }
   .section-head p { font-size: 1.07rem; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.5rem; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s, border-color .25s; }
   .card:hover { transform: translateY(-4px); border-color: #bfdbfe; box-shadow: 0 16px 40px rgba(15,23,42,.1); }
   .icon { width: 48px; height: 48px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; margin-bottom: 1.2rem; }
@@ -99,9 +99,20 @@
   .cta { background: linear-gradient(135deg, var(--brand), #7c3aed); color: #e0e7ff; border-radius: 20px; padding: 3.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
   .cta h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: .5rem; }
   .cta .btn-primary { background: #fff; color: var(--brand-dark); box-shadow: none; }
-  footer { background: var(--navy); color: #94a3b8; padding: 2.5rem 0; font-size: .9rem; margin-top: 5.5rem; }
-  footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-  footer .logo { color: #fff; }
+  footer { background: var(--navy); color: #94a3b8; font-size: .93rem; margin-top: 5.5rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 2.5rem; padding: 4rem 0 3rem; }
+  footer .logo { color: #fff; margin-bottom: 1rem; }
+  .footer-about p { max-width: 320px; }
+  footer h4 { color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.1rem; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: .65rem; }
+  footer li a { display: inline-flex; align-items: center; gap: .55rem; transition: color .2s; }
+  footer li a:hover { color: #fff; }
+  footer li svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 1.5rem 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .85rem; }
+  .footer-bottom a:hover { color: #fff; }
+  @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-about { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
 
   /* Floating buttons */
   .floating { position: fixed; right: 22px; bottom: 22px; display: flex; flex-direction: column; gap: 14px; z-index: 60; }
@@ -116,13 +127,41 @@
   @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(1.5); opacity: 0; } }
 
   :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
-  @media (max-width: 760px) {
-    .nav .btn { display: none; }
-    .nav-links { gap: 1.2rem; font-size: .88rem; }
-    .hero { padding: 4rem 0 3.5rem; }
-    section.block { padding: 4rem 0; }
-    .cta { padding: 2.2rem; }
+  .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; place-items: center; }
+  .menu-toggle svg { width: 22px; height: 22px; }
+  .menu-toggle .close, .site-header.open .menu-toggle .open-icon { display: none; }
+  .site-header.open .menu-toggle .close { display: block; }
+
+  @media (max-width: 960px) {
+    .nav-links { gap: 1.3rem; }
   }
+  @media (max-width: 760px) {
+    .menu-toggle { display: grid; }
+    .nav .btn { display: none; }
+    .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(15,23,42,.08); padding: .5rem 1.5rem 1rem; font-size: 1rem; }
+    .site-header.open .nav-links { display: flex; }
+    .nav-links a { padding: .85rem 0; border-bottom: 1px solid var(--line); }
+    .nav-links a:last-child { border-bottom: 0; }
+    .hero { padding: 3.5rem 0 3rem; }
+    .hero p { font-size: 1.02rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); margin-top: 2.5rem; padding-top: 2rem; }
+    section.block { padding: 3.5rem 0; }
+    .section-head { margin-bottom: 2rem; }
+    .cta { padding: 2rem 1.5rem; border-radius: 16px; }
+    footer { margin-top: 3.5rem; }
+    .footer-grid { padding: 3rem 0 2rem; }
+  }
+  @media (max-width: 480px) {
+    .container { width: calc(100% - 2rem); }
+    .hero-actions .btn, .cta .btn { width: 100%; justify-content: center; }
+    .card { padding: 1.4rem; }
+    .stat strong { font-size: 1.5rem; }
+    .floating { right: 14px; bottom: 14px; gap: 10px; }
+    .fab { width: 50px; height: 50px; }
+    .fab svg { width: 24px; height: 24px; }
+    .footer-bottom { flex-direction: column; }
+  }
+  @media (hover: none) { .fab .tip { display: none; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -134,14 +173,18 @@
       <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
       TestingHub
     </a>
-    <nav class="nav-links" aria-label="Main">
+    <nav class="nav-links" id="main-nav" aria-label="Main">
       <a href="#manual">Manual</a>
       <a href="#automation">Automation</a>
       <a href="#performance">Performance</a>
       <a href="#certification">Certification</a>
       <a href="#news">News</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://docs.google.com/forms/" target="_blank" rel="noopener">Enroll Now</a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <svg class="open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <a class="btn btn-primary btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfrRpVdjGp0oDw8sc3y52xTQkScsoKIPWM_eg_ocggQRUrbYA/viewform" target="_blank" rel="noopener">Enroll Now</a>
   </div>
 </header>
 
@@ -296,15 +339,50 @@
         <h2>Ready to start your testing career?</h2>
         <p>Share your details and our team will get back to you with batch timings and fees.</p>
       </div>
-      <a class="btn btn-primary" href="https://docs.google.com/forms/" target="_blank" rel="noopener">Register Now</a>
+      <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfrRpVdjGp0oDw8sc3y52xTQkScsoKIPWM_eg_ocggQRUrbYA/viewform" target="_blank" rel="noopener">Register Now</a>
     </div>
   </div>
 </main>
 
 <footer>
-  <div class="container">
-    <span class="logo">TestingHub</span>
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="#top" class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        TestingHub
+      </a>
+      <p>Training in manual, automation and performance testing, with guided certification preparation.</p>
+    </div>
+    <nav aria-label="Courses">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="#manual">Manual Testing</a></li>
+        <li><a href="#automation">Automation Testing</a></li>
+        <li><a href="#performance">Performance Testing</a></li>
+        <li><a href="#certification">Certification</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Updates">
+      <h4>Updates</h4>
+      <ul>
+        <li><a href="#news">Latest Testing News</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/919491623992" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          +91 94916 23992</a></li>
+        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfrRpVdjGp0oDw8sc3y52xTQkScsoKIPWM_eg_ocggQRUrbYA/viewform" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 12h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/></svg>
+          Enquiry Form</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
     <span>© <span id="year"></span> TestingHub. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
@@ -313,8 +391,8 @@
     <span class="tip">Chat on WhatsApp</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>
   </a>
-  <!-- Placeholder: swap in your own Google Form link (also used by "Enroll Now" and "Register Now") -->
-  <a class="fab gf" href="https://docs.google.com/forms/" target="_blank" rel="noopener" aria-label="Fill the enquiry form">
+  <!-- Google Form link is also used by "Enroll Now", "Register Now" and the footer -->
+  <a class="fab gf" href="https://docs.google.com/forms/d/e/1FAIpQLSfrRpVdjGp0oDw8sc3y52xTQkScsoKIPWM_eg_ocggQRUrbYA/viewform" target="_blank" rel="noopener" aria-label="Fill the enquiry form">
     <span class="tip">Enquiry Form</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 12h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/></svg>
   </a>
@@ -322,6 +400,17 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu: toggle open/closed, and close after picking a link.
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('.menu-toggle');
+  const setMenu = open => {
+    header.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  toggle.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   // Each "### Title" block in news.md becomes a card; a leading *date* line is shown as the card's date.
   const box = document.getElementById('news-content');
